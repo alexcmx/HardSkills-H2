@@ -1,0 +1,13 @@
+[
+  {
+    "label": "CMake: configure and build",
+    "command": "cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=Debug && cmake --build build",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "CMake: clean",
+    "command": "cmake --build build --target clean",
+    "use_new_terminal": false
+  }
+]
