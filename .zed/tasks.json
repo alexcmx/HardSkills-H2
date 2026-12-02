@@ -6,6 +6,12 @@
     "allow_concurrent_runs": false
   },
   {
+    "label": "STM32: build and flash",
+    "command": "cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=Debug && cmake --build build && openocd -f interface/stlink.cfg -f target/stm32f3x.cfg -c 'program build/stm32f303_baremetal.elf verify reset exit'",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
     "label": "CMake: clean",
     "command": "cmake --build build --target clean",
     "use_new_terminal": false

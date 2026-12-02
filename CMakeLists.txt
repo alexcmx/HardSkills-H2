@@ -31,10 +31,20 @@ add_executable(${PROJECT_NAME}
     ${CMSIS_DEVICE_DIR}/Source/Templates/system_stm32f3xx.c
     ${HAL_DIR}/Src/stm32f3xx_hal.c
     ${HAL_DIR}/Src/stm32f3xx_hal_cortex.c
+    ${HAL_DIR}/Src/stm32f3xx_hal_dma.c
     ${HAL_DIR}/Src/stm32f3xx_hal_gpio.c
+    ${HAL_DIR}/Src/stm32f3xx_hal_uart.c
+    ${HAL_DIR}/Src/stm32f3xx_hal_uart_ex.c
     ${HAL_DIR}/Src/stm32f3xx_hal_rcc.c
     ${HAL_DIR}/Src/stm32f3xx_hal_rcc_ex.c
 )
+
+# Custom folders
+target_sources(${PROJECT_NAME} PRIVATE src/ring_buffer/ring_buffer.c)
+target_sources(${PROJECT_NAME} PRIVATE src/common/critical_sec.c)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/ring_buffer)
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/common)
+
 set_target_properties(${PROJECT_NAME} PROPERTIES SUFFIX .elf)
 target_compile_definitions(${PROJECT_NAME} PRIVATE USE_HAL_DRIVER STM32F303xE)
 target_include_directories(${PROJECT_NAME} PRIVATE
